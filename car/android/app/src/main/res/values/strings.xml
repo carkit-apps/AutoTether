@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app's name, in this one place (the launcher, the screen, the notification, the VPN's name). -->
+    <string name="app_name">AutoTether</string>
+    <string name="tagline">Your phone\'s internet, in this car</string>
+    <string name="channel_running">Running</string>
+
+    <!-- the state (the status card and the notification) -->
+    <string name="switch_on">Use the phone\'s internet</string>
+    <string name="state_off">Off</string>
+    <string name="state_off_s">Switch on to use the phone\'s internet in this car.</string>
+    <string name="state_no_code">Not paired with the phone yet</string>
+    <string name="state_needs_grant">System proxy needs a permission given over ADB once</string>
+    <string name="state_needs_consent">VPN not allowed yet: tap \"Allow VPN\"</string>
+    <string name="state_waiting">Waiting for the phone</string>
+    <string name="state_looking">Looking for the phone</string>
+    <string name="state_logging_in">Phone found: logging in</string>
+    <string name="state_connected">Using the phone\'s internet</string>
+    <string name="state_shared">On the phone\'s hotspot</string>
+    <string name="shared_s">Android gives this car the phone\'s internet over its hotspot. Nothing for AutoTether to do.</string>
+    <string name="hotspot_down_phone">Starts by itself when this car joins the phone\'s hotspot.</string>
+    <string name="hero_setup">Finish setup</string>
+    <string name="hero_setup_s">%1$s. Next: %2$s.</string>
+    <string name="hotspot_up">The phone is on this car\'s Wi-Fi.</string>
+    <string name="hotspot_down">Starts by itself when the phone connects.</string>
+    <string name="link_wifi">On the phone\'s hotspot (Android Auto on the cable).</string>
+    <string name="phone_at">Phone: %1$s</string>
+    <string name="phone_internet"> · has internet</string>
+    <string name="phone_no_internet"> · no internet right now</string>
+    <string name="last_problem">Last problem: %1$s</string>
+    <string name="stat_open">Open</string>
+    <string name="stat_down">Down</string>
+    <string name="stat_up">Up</string>
+    <string name="look_again">Look again</string>
+
+    <!-- step 1: the code -->
+    <string name="h_setup">Set up in three steps</string>
+    <string name="step_code">Pair with the phone</string>
+    <string name="code_saved">Paired with the phone</string>
+    <string name="code_saved_at">Paired with the phone · %1$s</string>
+    <string name="code_none">6 digits from AutoTether on the phone</string>
+    <string name="code_repair">Pair again: pairing is 6 digits now</string>
+    <string name="code_repair_note">AutoTether now pairs with 6 digits; the old 20-character code no longer works. Pair once more, as below.</string>
+    <string name="code_hint">6 digits</string>
+    <string name="code_bad">The 6 digits the phone shows</string>
+    <string name="code_note">On the phone: AutoTether, \"Pair with the car app…\". It shows 6 digits: type them here and tap Pair, with the phone on the same Wi-Fi as this car (home Wi-Fi, or this car\'s with wireless Android Auto). The digits are used once: the two apps then agree on a long key of their own, kept in this app\'s private storage.</string>
+    <string name="save">Pair</string>
+    <string name="forget">Forget the pairing…</string>
+    <string name="forget_q">Forget the pairing?</string>
+    <string name="forget_d">This car then no longer uses the phone\'s internet until it is paired again (6 digits from the phone).</string>
+    <string name="forget_yes">Forget</string>
+    <string name="cancel">Cancel</string>
+    <string name="pair_again">Pair again</string>
+    <string name="pair_looking">Looking for the phone…</string>
+    <string name="pair_pairing">Pairing with the phone…</string>
+    <string name="pair_done">Paired. This car now uses the phone\'s internet by itself.</string>
+    <string name="pair_wrong">The digits did not match. Check them on the phone (they change each time) and type them again.</string>
+    <string name="pair_none">No phone with pairing open was found. On the phone: AutoTether 1.5.1 or later, \"Pair with the car app…\", its screen kept open, on the same Wi-Fi as this car (home Wi-Fi, or this car\'s with wireless Android Auto).</string>
+    <string name="pair_older">The phone\'s AutoTether is older than 1.5.0: update it, then pair.</string>
+    <string name="pair_no_link">This car is on no Wi-Fi the phone could be on: join the same Wi-Fi as the phone, or start Android Auto (wireless), then tap Pair again.</string>
+
+    <!-- step 2: VPN or system proxy -->
+    <string name="step_mode">How this car uses it</string>
+    <string name="recommended">Recommended</string>
+    <string name="mode_vpn">VPN</string>
+    <string name="mode_vpn_d">Every app\'s traffic (TCP). No ADB needed: Android asks once.</string>
+    <string name="mode_system">System proxy</string>
+    <string name="mode_system_d">Apps that follow Android\'s proxy setting. Needs one ADB command, once.</string>
+    <string name="sum_vpn_ok">VPN · allowed</string>
+    <string name="sum_vpn_todo">VPN · Android has to allow it once</string>
+    <string name="sum_system_ok">System proxy · permission given</string>
+    <string name="sum_system_todo">System proxy · needs one ADB command</string>
+    <string name="vpn_allowed">The VPN is allowed. It runs only while the phone is connected.</string>
+    <string name="vpn_needs_consent">Android asks once whether this app may run a VPN.</string>
+    <string name="allow_vpn">Allow VPN…</string>
+    <string name="grant_given">WRITE_SECURE_SETTINGS is granted: the proxy setting can be written.</string>
+    <string name="grant_missing">This mode writes Android\'s proxy setting, which needs WRITE_SECURE_SETTINGS. An app cannot take it itself; give it once from a computer with ADB:</string>
+
+    <!-- step 3: wireless and/or wired -->
+    <string name="step_link">How the phone connects</string>
+    <string name="link_hint">Tick one or both: each time, AutoTether follows how Android Auto is connected.</string>
+    <string name="sum_link_none">Tick at least one</string>
+    <string name="sum_link_wireless">Wireless</string>
+    <string name="sum_link_wired">Wired · %1$s</string>
+    <string name="sum_unneeded">Not needed for the phone\'s hotspot</string>
+    <string name="sum_link_both">Wireless and wired · %1$s</string>
+    <string name="way_short_phone">the phone\'s hotspot</string>
+    <string name="way_short_private">private hotspot</string>
+    <string name="way_short_car">this car\'s own hotspot</string>
+    <string name="link_wireless">Wireless Android Auto</string>
+    <string name="link_wireless_d">The phone joins this car\'s Wi-Fi for Android Auto. Nothing else to set.</string>
+    <string name="link_wired">Wired Android Auto (USB)</string>
+    <string name="link_wired_d">Android Auto on a cable: a Wi-Fi link to the phone is made next to it.</string>
+    <string name="h_wired_way">With the cable</string>
+    <string name="link_phone">Join the phone\'s hotspot</string>
+    <string name="link_phone_d">The phone shares its hotspot and this car joins it like any Wi-Fi. Nothing else to set.</string>
+    <string name="phone_way_note">On the phone: AutoTether, \"Share the phone\'s hotspot\". Here, once: join that hotspot in this car\'s Wi-Fi settings; this car remembers it. Android then gives this car the phone\'s internet: no VPN or proxy needed.</string>
+    <string name="phone_way_on">Now: on the phone\'s hotspot, with internet.</string>
+    <string name="phone_way_off">Now: not on the phone\'s hotspot.</string>
+    <string name="wifi_settings">Wi-Fi settings…</string>
+    <string name="h_more">Advanced</string>
+    <string name="more_d">More ways for the cable</string>
+    <string name="more_in_use">In use: a private hotspot</string>
+    <string name="link_private">A private hotspot for AutoTether</string>
+    <string name="link_private_d">The phone opens a hotspot only this app can use, named from the pairing. Choose the same on the phone (under Advanced).</string>
+    <string name="link_hotspot">This car\'s own hotspot</string>
+    <string name="link_hotspot_d">This car turns its hotspot on by itself, for the phone to join.</string>
+    <string name="phone_wifi_state">Saved Wi-Fi: %1$s</string>
+    <string name="hotspot_allowed">\"Modify system settings\" is allowed.</string>
+    <string name="hotspot_not_allowed">Android lets an app turn the hotspot on only with \"Modify system settings\". Tap \"Allow…\", or from a computer with ADB:</string>
+    <string name="hotspot_allow">Allow…</string>
+    <string name="hotspot_now">Turn it on now</string>
+    <string name="hotspot_last">Last try: %1$s</string>
+    <string name="hotspot_hand">If it cannot (some cars close it to apps): turn the hotspot on by hand in this car\'s settings.</string>
+
+    <!-- advanced -->
+    <string name="h_advanced">Advanced</string>
+    <string name="advanced_d">What happened (the log)</string>
+    <string name="version">AutoTether %1$s for the car · Not made by or connected with Google; Android Auto is a trademark of Google LLC.</string>
+</resources>

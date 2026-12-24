@@ -1,0 +1,3 @@
+{
+  "phonestick": "C:/path/to/Phonestick.exe (for tests\\phone.ps1; optional when Phonestick already has the phone connected)"
+}

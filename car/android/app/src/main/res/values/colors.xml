@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AutoTether's palette, light. The dark one is in values-night. The screen reads these by name (Ui.java). -->
+<resources>
+    <color name="bg">#FFF4F6FA</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="surface_alt">#FFEDF1F7</color>
+    <color name="outline">#FFDCE2EB</color>
+    <color name="on_surface">#FF141A22</color>
+    <color name="on_surface_var">#FF5B6573</color>
+    <color name="primary">#FF1565D8</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="primary_soft">#FFDCE8FB</color>
+    <color name="good">#FF1B873F</color>
+    <color name="good_soft">#FFDDF3E4</color>
+    <color name="warn">#FFA35F00</color>
+    <color name="warn_soft">#FFFBEBD3</color>
+    <color name="bad">#FFC4321F</color>
+    <color name="bad_soft">#FFFBE1DD</color>
+    <color name="idle">#FF6B7481</color>
+    <color name="idle_soft">#FFE7EBF0</color>
+</resources>

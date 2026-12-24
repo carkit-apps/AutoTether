@@ -1,0 +1,18 @@
+local.json
+dist/
+car/dist/
+keystore/
+**/.gradle/
+**/build/
+**/local.properties
+*.tmp
+SECRETS
+
+# Kept out of the public copy
+keystore/
+dist/
+car/dist/
+build/
+.gradle/
+local.json
+local.properties
