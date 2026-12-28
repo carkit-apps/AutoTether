@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Connections to the phone on the hotspot (hello, login, SOCKS5) and the phone's announce (UDP 29081). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android Auto on the cable: the phone's call over Bluetooth, from which this car learns how to reach it -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <!-- ... joining the phone's hotspot (and keeping it while it is used) -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- "System proxy" mode only: writes one setting, Settings.Global http_proxy (set, and cleared with ":0"). An app
+         cannot take this permission by itself: it is given once over ADB
+         ("adb shell pm grant" with the app's package and that permission; the screen shows the exact
+         command). The "VPN" mode does not need it. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <!-- Only for "The car's hotspot": Android lets an app open a (local-only) hotspot when it has the location permission.
+         Asked for on the screen when that is chosen; no position is ever read. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <!-- Only for the car's ordinary hotspot (its fixed name entered on the phone): "Modify system settings", which Android
+         requires of an app that turns it on. The user allows it in Android's settings (the screen opens them), or over ADB. -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:roundIcon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true"
+        tools:ignore="OldTargetApi">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".LinkService"
+            android:exported="false" />
+
+        <!-- The "VPN" mode. Only the system may bind it (BIND_VPN_SERVICE). -->
+        <service
+            android:name=".vpn.CarVpnService"
+            android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Settings and status over ADB, for the tests. Only a sender that holds DUMP can reach it: the shell and the
+             system, no ordinary app. -->
+        <receiver
+            android:name=".DebugReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="autotether.debug.SET" />
+                <action android:name="autotether.debug.STATUS" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AutoTether's palette, dark. -->
+<resources>
+    <color name="bg">#FF0E1217</color>
+    <color name="surface">#FF171C23</color>
+    <color name="surface_alt">#FF20262F</color>
+    <color name="outline">#FF2C343F</color>
+    <color name="on_surface">#FFE7EBF1</color>
+    <color name="on_surface_var">#FFA0AAB7</color>
+    <color name="primary">#FF7DB4FF</color>
+    <color name="on_primary">#FF06213F</color>
+    <color name="primary_soft">#FF1B2C44</color>
+    <color name="good">#FF6FD691</color>
+    <color name="good_soft">#FF16301F</color>
+    <color name="warn">#FFFFBD5C</color>
+    <color name="warn_soft">#FF36290F</color>
+    <color name="bad">#FFFF8F80</color>
+    <color name="bad_soft">#FF3B1D19</color>
+    <color name="idle">#FF98A2AF</color>
+    <color name="idle_soft">#FF232A33</color>
+</resources>
