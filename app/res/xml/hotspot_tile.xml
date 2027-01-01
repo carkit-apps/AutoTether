@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AutoTether's tile switch (HotspotTileService). Events from SystemUI and Settings only, and none are used: the service acts only
+  when the app asks it to. It reads SystemUI's windows to find the Hotspot tile, and the Settings app's windows to find the hotspot switch; no gestures, no key events, no
+  text input. Not an accessibility tool (isAccessibilityTool="false"): Google Play's disclosure rules apply (README).
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/a11y_desc"
+    android:summary="@string/a11y_desc"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:isAccessibilityTool="false"
+    android:notificationTimeout="500"
+    android:packageNames="com.android.systemui,com.android.settings" />

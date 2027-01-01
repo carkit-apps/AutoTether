@@ -1,0 +1,4 @@
+{
+  "phonestick": "C:/path/to/Phonestick.exe (for tests\\phone.ps1; optional when Phonestick already has the phone connected)",
+  "secretsTool": "(optional) a program that hands out the key files, see build.ps1; without it: keystore/"
+}
