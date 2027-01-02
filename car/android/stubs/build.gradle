@@ -1,0 +1,10 @@
+// Compile-time stand-ins for the few hidden Android classes the car app names (never packaged: the app uses
+// compileOnly). On the head unit the real classes are used.
+plugins {
+    id 'java-library'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}

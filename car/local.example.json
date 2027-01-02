@@ -1,0 +1,5 @@
+{
+  "java": "C:/path/to/a/jdk-17-or-later",
+  "androidSdk": "C:/path/to/Android/Sdk",
+  "signingDir": "C:/path/to/a/folder/with/testkey.pk8-and-testkey.x509.pem"
+}

@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+// One place for the version and for the package name the app is installed under. build.ps1 reads the version from
+// here for the file name. To rename the app's package, change appPackage only (the Java code never spells it out;
+// "namespace" below is only where the source code and its R class live).
+def appPackage = 'dev.autotether.car'
+def appVersionName = '0.7.0'
+def appVersionCode = 12
+
+android {
+    namespace 'dev.autotether.car'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId appPackage
+        // Android 9 (API 28) and later: the head units with wireless Android Auto.
+        minSdk 28
+        // Target 28 as well: a foreground service started at boot, with no service type and no background-start
+        // rules to work around on the Android 9 to 13 builds head units run. VpnService and Settings.Global behave
+        // the same for this app at 28 and at 34.
+        targetSdk 28
+        versionCode appVersionCode
+        versionName appVersionName
+    }
+
+    buildTypes {
+        release {
+            // Not shrunk: the code is small and a first run in a car must give readable stack traces.
+            minifyEnabled false
+            // Signed afterwards by build.ps1.
+            signingConfig null
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    // No libraries in the app. The tests use JUnit only.
+    // Hidden Android classes, compile time only (see stubs\build.gradle).
+    compileOnly project(':stubs')
+    testImplementation 'junit:junit:4.13.2'
+}
